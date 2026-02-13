@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Kỷ Niệm Của Chúng Ta</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle, #ff758c, #ff4d6d);
+}
+
+/* ===== SLIDE ===== */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 1s ease;
+  pointer-events: none;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* ===== TEXT ===== */
+h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+p {
+  font-size: 26px;
+  max-width: 700px;
+  text-align: center;
+}
+
+/* ===== IMAGE ===== */
+.slide img {
+  width: 320px;
+  border-radius: 20px;
+  margin-top: 20px;
+  animation: float 3s ease-in-out infinite;
+  box-shadow: 0 0 30px rgba(255,255,255,0.4);
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+/* ===== BUTTON ===== */
+#nextBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 14px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff4d6d;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,255,255,0.6);
+  z-index: 10;
+}
+
+#nextBtn:hover {
+  background: #ff4d6d;
+  color: white;
+}
+
+/* ===== SLIDE LOVE ===== */
+#slide-love canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.text-box {
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-size: 42px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.4;
+  text-shadow:
+    0 0 10px #fff,
+    0 0 30px #ff4d6d;
+}
+
+#prevBtn {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  padding: 14px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff4d6d;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,255,255,0.6);
+  z-index: 10;
+}
+
+#prevBtn:hover {
+  background: #ff4d6d;
+  color: white;
+}
+
+/* ===== SLIDE CÓ THỂ LƯỚT (THÁNG 10) ===== */
+.scroll-slide {
+  justify-content: flex-start;
+  padding: 20px 0;
+  overflow-y: auto;
+  pointer-events: none;
+}
+
+/* Chỉ cho lướt khi slide đang active */
+.slide.active.scroll-slide {
+  pointer-events: auto;
+}
+
+/* Thanh cuộn đẹp hơn */
+.scroll-slide::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll-slide::-webkit-scrollbar-thumb {
+  background: rgba(200,200,200,0.5);
+  border-radius: 10px;
+}
+
+/* ===== HEART RAIN ===== */
+#heartRain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+</style>
+</head>
+
+
+<body>
+
+<audio id="bgMusic" src="nhac1402.mp3" loop></audio>
+
+<canvas id="heartRain"></canvas>
+
+<!-- SLIDE 1: LOVE -->
+<section class="slide active" id="slide-love">
+  <div class="text-box" id="text"></div>
+  <canvas id="canvas"></canvas>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide">
+  <h1>🌱 Tháng 9 / 2025 (Bắt đầu nhé!) </h1>
+  <img src="images/thang9.jpg">
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide">
+  <h1>🕊️ Tháng 10 / 2025</h1>
+  <p>Đi ăn và nhận quà 💕</p>
+  <div class="gallery stagger">
+    <img src="images/thang10.1.jpg">
+    <img src="images/thang10.2.jpg">
+  </div>
+
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide">
+  <h1>🎈 Tháng 11 / 2025</h1>
+  <p>Hai đứa siu quậy hehe 🌟</p>
+  <img src="images/thang11.jpg">
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide">
+  <h1>🎄 Tháng 12 / 2025</h1>
+  <p>Call video, đi chơi Củ Chi và uống cafe nè 💌</p>
+  <div class="gallery stagger">
+    <img src="images/thang12.2.jpg">
+    <img src="images/thang12.1.jpg">
+    <img src="images/thang12.3.jpg">
+  </div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide">
+  <h1>🌻 Tháng 1 / 2026</h1>
+  <p>Chào năm mới nì!!! 💖</p>
+  <img src="images/thang1.jpg">
+</section>
+
+<!-- SLIDE 7 -->
+<section class="slide">
+  <h1>💘 Tháng 2 / 2026</h1>
+  <p>Valentine của chúng ta 🎉</p>
+  <img src="images/thang2.jpg">
+</section>
+
+<!-- SLIDE 8 -->
+<section class="slide">
+  <h1>💘 Tháng 2 / 2026</h1>
+  <div class="gallery stagger">
+    <img src="images/thang2.1.jpg">
+    <img src="images/thang2.2.jpg">
+    <img src="images/thang2.3.jpg">
+  </div>
+</section>
+
+<!-- SLIDE 9 -->
+<section class="slide">
+  <h1>💘 Tháng 2 / 2026</h1>
+  <div class="gallery stagger">
+    <img src="images/thang2.4.jpg">
+    <img src="images/thang2.5.jpg">
+    <img src="images/thang2.6.jpg">
+  </div>
+</section>
+
+<!-- SLIDE 10 -->
+<section class="slide scroll-slide" id="slide-10">
+  <h1>💌 Gửi gắm </h1>
+  <p>Trung cùng Thy tạo thêm nhiều khoảnh khắc nữa nhé! </p>
+  <p>Cảm ơn Trung vì đã luôn ở bên Thy trong suốt quãng đường vừa qua.</p>
+  <p>Trung đã luôn đồng hành cùng Thy nè, chỉ bài cho Thy nì và trò chuyện cùng Thy rất nhìu. Chúng mình hãy cùng nhau tạo ra rất nhiều kỉ niệm đẹp nữa nhó 🌟</p>  
+  <p>Mình hãy cùng nhau tiếp tục tiến bước trên con đường phía trước và gặt hái thêm nhiều điều mong ước nheee! </p>  
+  <p>Chúc Trung có một kì nghỉ Tết vui vẻ bên gia đình, bạn bè và cũng đừng quên mỗi ngày tích lũy thêm kiến thức để chuẩn bị cho kì thi sắp tới nhen!</p>  
+  <p>Iu Trung nhiều!!!💖</p>  
+</section>
+
+<button id="nextBtn">Xem tiếp nì ➡</button>
+<button id="prevBtn">⬅ Muốn xem lại hủm</button>
+
+
+<script>
+/* ===== SLIDE CONTROL ===== */
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+const canvas = document.getElementById("canvas");
+
+function updateSlide(newIndex) {
+  slides[current].classList.remove('active');
+  current = newIndex;
+  slides[current].classList.add('active');
+
+  // Canvas chỉ hiện ở slide 1
+  canvas.style.display = current === 0 ? "block" : "none";
+}
+
+document.getElementById('nextBtn').onclick = () => {
+  updateSlide((current + 1) % slides.length);
+};
+
+document.getElementById('prevBtn').onclick = () => {
+  updateSlide((current - 1 + slides.length) % slides.length);
+};
+
+
+/* ===== CANVAS LOVE ===== */
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+const loveText = "LOVE";
+const points = [];
+const fontSize = 180;
+
+const tempCanvas = document.createElement("canvas");
+const tCtx = tempCanvas.getContext("2d");
+
+tempCanvas.width = canvas.width;
+tempCanvas.height = canvas.height;
+
+tCtx.font = `bold ${fontSize}px Arial`;
+tCtx.textAlign = "center";
+tCtx.fillStyle = "white";
+tCtx.fillText(loveText, canvas.width / 2, canvas.height / 2);
+
+const imgData = tCtx.getImageData(0, 0, canvas.width, canvas.height).data;
+
+for (let y = 0; y < canvas.height; y += 8) {
+  for (let x = 0; x < canvas.width; x += 8) {
+    const i = (y * canvas.width + x) * 4;
+    if (imgData[i + 3] > 150) points.push({ x, y });
+  }
+}
+
+class Heart {
+  constructor(t) {
+    this.x = Math.random() * canvas.width;
+    this.y = canvas.height + Math.random() * 200;
+    this.tx = t.x;
+    this.ty = t.y;
+    this.size = 6 + Math.random() * 4;
+    this.speed = 0.05 + Math.random() * 0.05;
+  }
+
+  draw() {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.scale(this.size / 20, this.size / 20);
+    ctx.beginPath();
+    for (let t = 0; t < Math.PI * 2; t += 0.05) {
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(13 * Math.cos(t)
+               - 5 * Math.cos(2*t)
+               - 2 * Math.cos(3*t)
+               - Math.cos(4*t));
+      ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = "rgba(255,0,80,0.9)";
+    ctx.fill();
+    ctx.restore();
+  }
+
+  update() {
+    this.x += (this.tx - this.x) * this.speed;
+    this.y += (this.ty - this.y) * this.speed;
+  }
+}
+
+const hearts = points.map(p => new Heart(p));
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  hearts.forEach(h => { h.update(); h.draw(); });
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* ===== TYPEWRITER ===== */
+const textEl = document.getElementById("text");
+const message = "💖 Xin chào Đình Trung 💖\nHappy Valentine's Day 14.02.2026💕";
+let i = 0;
+
+function typeWriter() {
+  if (i < message.length) {
+    textEl.innerHTML += message[i] === "\n" ? "<br>" : message[i];
+    i++;
+    setTimeout(typeWriter, 80);
+  }
+}
+typeWriter();
+
+/* ===== HEART RAIN EFFECT ===== */
+const rainCanvas = document.getElementById("heartRain");
+const rctx = rainCanvas.getContext("2d");
+
+function resizeRain() {
+  rainCanvas.width = window.innerWidth;
+  rainCanvas.height = window.innerHeight;
+}
+resizeRain();
+window.addEventListener("resize", resizeRain);
+
+class FallingHeart {
+  constructor() { this.reset(); }
+
+  reset() {
+    this.x = Math.random() * rainCanvas.width;
+    this.y = -Math.random() * rainCanvas.height;
+    this.size = 8 + Math.random() * 10;
+    this.speed = 0.4 + Math.random() * 0.6;
+    this.swing = Math.random() * 0.8;
+  }
+
+  update() {
+    this.y += this.speed;
+    this.x += Math.sin(this.y * 0.02) * this.swing;
+    if (this.y > rainCanvas.height + 20) this.reset();
+  }
+
+  draw() {
+    rctx.save();
+    rctx.translate(this.x, this.y);
+    rctx.scale(this.size / 20, this.size / 20);
+    rctx.beginPath();
+    for (let t = 0; t < Math.PI * 2; t += 0.05) {
+      rctx.lineTo(
+        16 * Math.pow(Math.sin(t), 3),
+        -(13 * Math.cos(t)
+        - 5 * Math.cos(2*t)
+        - 2 * Math.cos(3*t)
+        - Math.cos(4*t))
+      );
+    }
+    rctx.closePath();
+    rctx.fillStyle = "rgba(255,80,120,0.8)";
+    rctx.fill();
+    rctx.restore();
+  }
+}
+
+const heartsRain = Array.from({ length: 20 }, () => new FallingHeart());
+
+function animateRain() {
+  rctx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+
+  heartsRain.forEach(h => {
+    h.update();
+    h.draw();
+  });
+
+  requestAnimationFrame(animateRain);
+}
+
+animateRain();
+
+
+const music = document.getElementById("bgMusic");
+
+document.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+  }
+}, { once: true });
+
+
+</script>
+
+</body>
+</html>
